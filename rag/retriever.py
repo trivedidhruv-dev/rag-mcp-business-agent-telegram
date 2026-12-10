@@ -6,36 +6,20 @@ except ImportError:
     pass
 
 import os
-import requests
-from typing import List
-from langchain_core.embeddings import Embeddings
-from huggingface_hub import InferenceClient
 from langchain_chroma import Chroma
+from langchain_community.embeddings import FastEmbedEmbeddings
 
 CHROMA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "chroma_db")
 COLLECTION_NAME = "business_docs"
 
-class HFRouterEmbeddings(Embeddings):
-    def __init__(self, api_key: str):
-        self.client = InferenceClient(
-            model="sentence-transformers/all-MiniLM-L6-v2",
-            token=api_key
-        )
-
-    def _embed(self, texts: List[str]) -> List[List[float]]:
-        return [self.client.feature_extraction(text).tolist() for text in texts]
-
-    def embed_documents(self, texts: List[str]) -> List[List[float]]:
-        return self._embed(texts)
-
-    def embed_query(self, text: str) -> List[float]:
-        return self.client.feature_extraction(text).tolist()
+_embeddings_instance = None
 
 def get_embeddings():
-    hf_token = os.getenv("HF_TOKEN")
-    if not hf_token:
-        raise ValueError("HF_TOKEN environment variable missing.")
-    return HFRouterEmbeddings(api_key=hf_token)
+    """Free local embeddings (no API key, no rate limits). Model auto-downloads once (~90MB)."""
+    global _embeddings_instance
+    if _embeddings_instance is None:
+        _embeddings_instance = FastEmbedEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    return _embeddings_instance
 
 _vector_store_instance = None
 

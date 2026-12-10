@@ -19,7 +19,7 @@ The agent reasons step-by-step using a LangGraph state machine, decides which to
 | Capability | Details |
 |---|---|
 | 🧠 **Autonomous Reasoning** | LangGraph + Llama 3.3 70B agent loop with multi-step tool chaining |
-| 📚 **RAG Knowledge Base** | ChromaDB vector store with Hugging Face Inference API embeddings |
+| 📚 **RAG Knowledge Base** | ChromaDB vector store with free local FastEmbed embeddings (no API key) |
 | 🗄️ **Customer Database** | SQLite-backed MCP tool for searching and retrieving customer records |
 | 📧 **Email Automation** | Gmail SMTP via App Passwords — sends structured emails on demand |
 | 🎫 **Support Ticketing** | Logs and tracks support issues to a local ticket file |
@@ -53,7 +53,7 @@ The agent reasons step-by-step using a LangGraph state machine, decides which to
           ▼                            ▼
 ┌──────────────────┐       ┌──────────────────────────────┐
 │   ChromaDB (RAG) │       │        MCP Toolset           │
-│  HuggingFace API │       │  DB │ Email │ Stripe │ etc.  │
+│  FastEmbed local │       │  DB │ Email │ Stripe │ etc.  │
 └──────────────────┘       └──────────────────────────────┘
 ```
 
@@ -102,7 +102,6 @@ The agent reasons step-by-step using a LangGraph state machine, decides which to
 - Python **3.10+**
 - A [Groq API Key](https://console.groq.com/) (free tier available)
 - A [Telegram Bot Token](https://t.me/BotFather)
-- A [Hugging Face API Token](https://huggingface.co/settings/tokens) (free tier available)
 - A Gmail account with an [App Password](https://myaccount.google.com/apppasswords) configured
 
 ---
@@ -125,7 +124,6 @@ Create a `.env` file in the project root:
 # Required
 TELEGRAM_BOT_TOKEN=your_telegram_bot_token
 GROQ_API_KEY=your_groq_api_key
-HF_TOKEN=your_huggingface_api_token
 
 # Required for email sending
 GMAIL_SENDER=your_email@gmail.com
@@ -188,7 +186,6 @@ This project is pre-configured for deployment on [Render](https://render.com/) a
 |---|---|
 | `TELEGRAM_BOT_TOKEN` | Your Telegram bot token |
 | `GROQ_API_KEY` | Your Groq API key |
-| `HF_TOKEN` | Your Hugging Face API token |
 | `GMAIL_SENDER` | Your Gmail address |
 | `GMAIL_APP_PASSWORD` | Your Gmail App Password |
 
@@ -204,7 +201,7 @@ This project is pre-configured for deployment on [Render](https://render.com/) a
 |---|---|
 | LLM | Groq — Llama 3.3 70B Versatile |
 | Agent Framework | LangGraph |
-| Embeddings | Hugging Face Inference API (`sentence-transformers/all-MiniLM-L6-v2`) |
+| Embeddings | FastEmbed, runs locally (`sentence-transformers/all-MiniLM-L6-v2`) |
 | Vector Store | ChromaDB |
 | Bot Framework | python-telegram-bot v21 |
 | Database | SQLite |
